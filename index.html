@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CraveRush — Fresh Food Delivered Fast</title>
+  <meta name="description" content="Order gourmet burgers, wood-fired pizza, sushi, pasta, healthy bowls, and desserts delivered hot to your doorstep in 25 minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ==================== HEADER / NAVBAR ==================== -->
+  <header class="header" id="header">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand">
+        <span class="brand-icon" aria-hidden="true">🔥</span>
+        <span class="brand-text">Crave<span>Rush</span></span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#deals" class="nav-link">Deals</a>
+        <a href="#menu" class="nav-link">Menu</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#reviews" class="nav-link">Reviews</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="icon-btn" id="trackOrderNavBtn" title="Track Active Order" hidden>
+          <span aria-hidden="true">🛵</span>
+          <span class="pulse-dot"></span>
+        </button>
+
+        <button class="icon-btn" id="favFilterBtn" aria-label="Filter favorites" title="Saved Favorites">
+          <span aria-hidden="true">♥</span>
+          <span class="badge-count" id="favCount" hidden>0</span>
+        </button>
+
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode" title="Toggle Dark/Light Theme">
+          <span id="themeIcon" aria-hidden="true">🌙</span>
+        </button>
+
+        <button class="cart-trigger" id="openCartBtn" aria-label="Open shopping cart">
+          <span class="cart-icon" aria-hidden="true">🛒</span>
+          <span class="cart-label">Cart</span>
+          <span class="cart-badge" id="cartCount">0</span>
+        </button>
+
+        <button class="burger-btn" id="burgerBtn" aria-label="Toggle mobile menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO SECTION ==================== -->
+  <main>
+    <section class="hero" id="home">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">
+            <span class="pill-dot"></span>
+            Free Delivery on Orders Over $30 • Code: <strong>FREEDEL</strong>
+          </div>
+
+          <h1>
+            Craving Something Incredible?
+            <span class="accent-text">Delivered Hot in 25 Mins.</span>
+          </h1>
+
+          <p class="hero-sub">
+            Chef-crafted burgers, wood-fired Neapolitan pizzas, fresh sushi platters, and vibrant power bowls — straight from our kitchen to your doorstep.
+          </p>
+
+          <form class="location-bar" id="locationForm">
+            <span class="loc-pin" aria-hidden="true">📍</span>
+            <input
+              type="text"
+              id="deliveryAreaInput"
+              placeholder="Enter your street or neighborhood..."
+              aria-label="Delivery address"
+            />
+            <button type="submit" class="btn btn-primary">Find Food</button>
+          </form>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>25 min</strong>
+              <span>Avg. Delivery</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>4.9 ★</strong>
+              <span>15k+ Reviews</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Fresh Ingredients</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-img-frame">
+            <img src="images/hero.jpg" alt="Gourmet double smash cheeseburger and crispy truffle fries" />
+          </div>
+
+          <div class="floating-card card-top">
+            <span class="float-emoji">🛵</span>
+            <div>
+              <strong>Express Delivery</strong>
+              <small>Live GPS Rider Tracking</small>
+            </div>
+          </div>
+
+          <div class="floating-card card-bottom">
+            <span class="float-emoji">⭐</span>
+            <div>
+              <strong>Top Rated Kitchen</strong>
+              <small>4.9 / 5 Customer Satisfaction</small>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== PROMO DEALS SECTION ==================== -->
+    <section class="deals-section" id="deals">
+      <div class="container">
+        <div class="deals-grid">
+          <article class="deal-card deal-orange">
+            <div class="deal-info">
+              <span class="deal-tag">LIMITED OFFER</span>
+              <h3>Get 20% OFF Your Entire Order</h3>
+              <p>Valid on any meal combination over $20. Instant discount in cart!</p>
+            </div>
+            <button class="btn btn-white apply-promo-btn" data-code="CRAVE20">
+              Use Code: CRAVE20
+            </button>
+          </article>
+
+          <article class="deal-card deal-dark">
+            <div class="deal-info">
+              <span class="deal-tag">ZERO FEES</span>
+              <h3>Free Express Delivery</h3>
+              <p>Skip the delivery fee anytime with our free-shipping voucher.</p>
+            </div>
+            <button class="btn btn-outline-light apply-promo-btn" data-code="FREEDEL">
+              Use Code: FREEDEL
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== MENU SECTION ==================== -->
+    <section class="menu-section" id="menu">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">EXPLORE OUR KITCHEN</span>
+            <h2>Popular Dishes Near You</h2>
+          </div>
+          <p class="section-desc">Tap any dish to customize size &amp; extras, or add straight to your cart.</p>
+        </div>
+
+        <!-- Category Pills -->
+        <div class="category-bar" id="categoryBar" role="tablist" aria-label="Food Categories"></div>
+
+        <!-- Search & Controls -->
+        <div class="menu-controls">
+          <div class="search-box">
+            <span class="search-ico" aria-hidden="true">🔍</span>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search burgers, truffle pasta, sushi, vegan..."
+              aria-label="Search menu items"
+            />
+          </div>
+
+          <div class="filter-group">
+            <label class="veg-toggle">
+              <input type="checkbox" id="vegOnlyToggle" />
+              <span>🌿 Vegetarian</span>
+            </label>
+
+            <select id="sortSelect" aria-label="Sort dishes">
+              <option value="featured">Sort: Featured</option>
+              <option value="rating">Top Rated ★</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="fast">Fastest Prep Time</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Menu Cards Grid -->
+        <div class="menu-grid" id="menuGrid"></div>
+
+        <!-- Empty Search State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">🍽️</div>
+          <h3>No matching dishes found</h3>
+          <p>Try clearing your search filters or exploring all categories.</p>
+          <button class="btn btn-primary" id="resetFiltersBtn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== HOW IT WORKS ==================== -->
+    <section class="how-section" id="how-it-works">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">SIMPLE &amp; SEAMLESS</span>
+          <h2>How CraveRush Works</h2>
+          <p class="section-desc">From craving to first bite in three effortless steps.</p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-num">01</div>
+            <div class="step-icon">🍕</div>
+            <h3>Pick &amp; Customize</h3>
+            <p>Browse chef-curated categories, customize portion sizes, and add your favorite toppings or dips.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">02</div>
+            <div class="step-icon">💳</div>
+            <h3>Instant Checkout</h3>
+            <p>Apply promo codes in one click and pay your way — Cash on Delivery, Card, or Digital Wallet.</p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-num">03</div>
+            <div class="step-icon">🛵</div>
+            <h3>Fast Doorstep Arrival</h3>
+            <p>Watch your live order progress from kitchen prep to rider dispatch until it arrives piping hot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== REVIEWS SECTION ==================== -->
+    <section class="reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header centered">
+          <span class="eyebrow">FOODIE LOVE</span>
+          <h2>What Our Customers Say</h2>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“The Double Smash Truffle Burger arrived steaming hot in 22 minutes! Fries were still super crispy. Easily my go-to delivery spot.”</p>
+            <div class="reviewer">
+              <div class="avatar">OM</div>
+              <div>
+                <strong>Omar Mansour</strong>
+                <span>Verified Order • Smash Burger</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Authentic blistered crust on the Neapolitan Margherita and the black truffle pasta tastes straight out of a fine-dining bistro.”</p>
+            <div class="reviewer">
+              <div class="avatar">SN</div>
+              <div>
+                <strong>Sara Nabil</strong>
+                <span>Verified Order • Truffle Pasta</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="stars">★★★★★</div>
+            <p>“Super clean ordering interface, promo codes work immediately, and the molten chocolate lava cake is pure heaven!”</p>
+            <div class="reviewer">
+              <div class="avatar">KA</div>
+              <div>
+                <strong>Karim Adel</strong>
+                <span>Verified Order • Lava Cake</span>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== NEWSLETTER BANNER ==================== -->
+    <section class="cta-section">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2>Unlock Secret Menu Drops &amp; Weekly Vouchers</h2>
+            <p>Subscribe and receive a <strong>$10 welcome code</strong> (<code>WELCOME10</code>) right away!</p>
+          </div>
+          <form class="newsletter-form" id="newsletterForm">
+            <input type="email" id="newsletterEmail" placeholder="Enter your email address" required aria-label="Email address" />
+            <button type="submit" class="btn btn-primary">Get $10 Off</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-icon">🔥</span>
+          <span class="brand-text">Crave<span>Rush</span></span>
+        </a>
+        <p>Crafted with passion for great food and lightning-fast delivery. Freshness guaranteed on every order.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#deals">Special Deals</a></li>
+          <li><a href="#menu">Full Menu</a></li>
+          <li><a href="#how-it-works">How It Works</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Top Categories</h4>
+        <ul>
+          <li><a href="#menu" data-cat-jump="Burgers">Gourmet Burgers</a></li>
+          <li><a href="#menu" data-cat-jump="Pizza">Wood-Fired Pizza</a></li>
+          <li><a href="#menu" data-cat-jump="Sushi">Artisan Sushi</a></li>
+          <li><a href="#menu" data-cat-jump="Desserts">Warm Desserts</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Contact &amp; Hours</h4>
+        <ul>
+          <li>📍 Downtown Culinary Hub, Cairo</li>
+          <li>📞 +20 100 555 8899</li>
+          <li>✉️ hello@craverush.com</li>
+          <li>🕒 Daily: 10:00 AM – 2:00 AM</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>© 2026 CraveRush Food Delivery. Built with HTML, CSS &amp; JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- ==================== BACKDROP OVERLAY ==================== -->
+  <div class="backdrop" id="backdrop"></div>
+
+  <!-- ==================== SLIDE-OVER CART DRAWER ==================== -->
+  <aside class="cart-drawer" id="cartDrawer" aria-label="Shopping Cart">
+    <div class="cart-header">
+      <div>
+        <h3>Your Order</h3>
+        <span class="cart-sub" id="cartHeaderCount">0 items</span>
+      </div>
+      <button class="close-btn" id="closeCartBtn" aria-label="Close cart">✕</button>
+    </div>
+
+    <!-- Free Delivery Progress -->
+    <div class="free-ship-bar" id="freeShipBox">
+      <p id="freeShipText">Add <strong>$30.00</strong> more for FREE delivery!</p>
+      <div class="progress-track">
+        <div class="progress-fill" id="freeShipFill"></div>
+      </div>
+    </div>
+
+    <!-- Cart Items List -->
+    <div class="cart-body" id="cartItemsList"></div>
+
+    <!-- Cart Footer Summary -->
+    <div class="cart-footer" id="cartFooter">
+      <form class="promo-form" id="promoForm">
+        <input type="text" id="promoInput" placeholder="Promo code (e.g. CRAVE20)" aria-label="Promo code" />
+        <button type="submit" class="btn btn-dark">Apply</button>
+      </form>
+      <div class="active-promo" id="activePromoTag" hidden></div>
+
+      <div class="summary-rows">
+        <div class="sum-row"><span>Subtotal</span><span id="sumSubtotal">$0.00</span></div>
+        <div class="sum-row"><span>Delivery Fee</span><span id="sumDelivery">$3.99</span></div>
+        <div class="sum-row discount-row" id="sumDiscountRow" hidden>
+          <span>Promo Discount</span><span id="sumDiscount">-$0.00</span>
+        </div>
+        <div class="sum-row total-row"><span>Total</span><span id="sumTotal">$0.00</span></div>
+      </div>
+
+      <button class="btn btn-primary btn-block" id="proceedCheckoutBtn">
+        Proceed to Checkout
+      </button>
+      <button class="text-btn" id="clearCartBtn">Clear Cart</button>
+    </div>
+  </aside>
+
+  <!-- ==================== DISH CUSTOMIZATION MODAL ==================== -->
+  <div class="modal-wrap" id="dishModal" hidden role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+    <div class="modal-card dish-modal-card">
+      <button class="close-btn modal-close" id="closeDishModal" aria-label="Close">✕</button>
+      <div id="dishModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ==================== CHECKOUT & LIVE ORDER TRACKER MODAL ==================== -->
+  <div class="modal-wrap" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-labelledby="checkoutTitle">
+    <div class="modal-card checkout-modal-card">
+      <button class="close-btn modal-close" id="closeCheckoutModal" aria-label="Close">✕</button>
+
+      <!-- Step 1: Checkout Form -->
+      <form id="checkoutForm" class="checkout-form">
+        <h3 id="checkoutTitle">Delivery &amp; Payment</h3>
+        <p class="modal-sub">Complete your details to dispatch your order right away.</p>
+
+        <div class="form-row-2">
+          <div class="field">
+            <label for="custName">Full Name *</label>
+            <input type="text" id="custName" required placeholder="e.g. Ahmed Hassan" />
+          </div>
+          <div class="field">
+            <label for="custPhone">Phone Number *</label>
+            <input type="tel" id="custPhone" required placeholder="+20 101 234 5678" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="custAddress">Street Address &amp; Apartment *</label>
+          <input type="text" id="custAddress" required placeholder="Building 14, Street 9, Apt 4B" />
+        </div>
+
+        <div class="field">
+          <label for="custNotes">Delivery Instructions (Optional)</label>
+          <input type="text" id="custNotes" placeholder="Ring doorbell, extra napkins, gate code..." />
+        </div>
+
+        <div class="field">
+          <label>Payment Method</label>
+          <div class="payment-options">
+            <label class="pay-card">
+              <input type="radio" name="payMethod" value="Cash on Delivery" checked />
+              <span>💵 Cash on Delivery</span>
+            </label>
+            <label class="pay-card">
+              <input type="radio" name="payMethod" value="Credit / Debit Card" />
+              <span>💳 Credit Card</span>
+            </label>
+            <label class="pay-card">
+              <input type="radio" name="payMethod" value="Apple / Google Pay" />
+              <span>📱 Wallet Pay</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="checkout-total-banner">
+          <span>Total to Pay</span>
+          <strong id="checkoutTotalAmount">$0.00</strong>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block">
+          Confirm &amp; Place Order 🚀
+        </button>
+      </form>
+
+      <!-- Step 2: Live Order Tracker -->
+      <div id="orderTrackerView" class="tracker-view" hidden>
+        <div class="tracker-head">
+          <span class="order-id-pill" id="trackerOrderId">ORDER #CR-1024</span>
+          <h3>Estimated Arrival: <span id="trackerEta">24 mins</span></h3>
+          <p id="trackerStatusDesc">Our kitchen has received your order and started prepping!</p>
+        </div>
+
+        <div class="tracker-steps" id="trackerSteps">
+          <div class="t-step done" data-step="0">
+            <div class="t-dot">✓</div>
+            <span>Confirmed</span>
+          </div>
+          <div class="t-step active" data-step="1">
+            <div class="t-dot">👨‍🍳</div>
+            <span>Preparing</span>
+          </div>
+          <div class="t-step" data-step="2">
+            <div class="t-dot">🛵</div>
+            <span>On the Way</span>
+          </div>
+          <div class="t-step" data-step="3">
+            <div class="t-dot">🏠</div>
+            <span>Delivered</span>
+          </div>
+        </div>
+
+        <div class="receipt-box" id="trackerReceipt"></div>
+
+        <button class="btn btn-primary btn-block" id="closeTrackerDoneBtn">
+          Back to Menu
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST CONTAINER ==================== -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
